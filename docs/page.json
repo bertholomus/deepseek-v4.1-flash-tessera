@@ -1,0 +1,14 @@
+{
+ "name": "DeepSeek V4.1 Flash",
+ "sub": "The 1214 release, with DeepSeek's own weights and built-in drafter.",
+ "weights": [
+  {
+   "title": "DeepSeek's release",
+   "on": "4x DGX Spark"
+  }
+ ],
+ "weights_text": [
+  "These are the files DeepSeek released, 510 GB in all. The experts keep the exact values from the release. One part gets smaller when it loads: the output head goes from BF16 to MXFP8, an 8-bit format. The KV cache is stored in 4 bits (NVFP4). We have not measured how much these two steps change the answers.",
+  "**BusinessMark.** On the [public leaderboard](https://github.com/kindlingai/businessmark/blob/main/leaderboard/LEADERBOARD.md), DeepSeek's own API got 19 of 24 office jobs right all 3 times and passed 67 of 72 tries. That run used high reasoning effort. This recipe starts at low effort, and we have not run BusinessMark on it yet."
+ ]
+}
