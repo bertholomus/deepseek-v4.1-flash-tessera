@@ -1,6 +1,7 @@
 # DeepSeek V4.1 Flash recipes for Tessera
 
 <!-- banner:start -->
+![DeepSeek V4.1 Flash recipes for Tessera](docs/banner.svg)
 <!-- banner:end -->
 
 Tested settings for running DeepSeek-V4.1-Flash-1214 with [Tessera](https://github.com/kindlingai/tessera). Each recipe pins its weights to one commit and states its KV size, so it runs the same way every time.
@@ -10,6 +11,11 @@ Tested settings for running DeepSeek-V4.1-Flash-1214 with [Tessera](https://gith
 ## Measured speed
 
 <!-- speeds:start -->
+| Hardware | Recipe | 1 session | Many sessions | Prefill | Context | KV tokens |
+|---|---|---|---|---|---|---|
+| 4x DGX Spark, 512 GB | [DeepSeek V4.1 Flash 1214](#4x-dgx-spark-512-gb-deepseek-v41-flash-1214) | **109.0** | **253.5** (16 sessions) | **10,464** (32K) | 1M | 3,145,728 nvfp4 |
+
+Speeds are tok/s. One session writes code; many sessions are the total of all of them; prefill is reading a new prompt. How each one was measured is on its card.
 <!-- speeds:end -->
 
 ## Run a recipe
@@ -23,6 +29,15 @@ npm install -g @kindlingai/tessera@0.8.20
 Then copy the command for your hardware. The first start downloads 510 GB of weights on each Spark.
 
 <!-- recipes:start -->
+### 4x DGX Spark, 512 GB: DeepSeek V4.1 Flash 1214
+
+[![DeepSeek V4.1 Flash 1214 on 4x DGX Spark, 512 GB: 109.0 tok/s for one session, 253.5 tok/s in total for 16 sessions, 10,464 tok/s prefill, 1M tokens of context](docs/cards/dgx-spark-4x.svg)](dgx-spark-4x/)
+
+Needs 4 tesserax processes, one per machine or GPU. See [dgx-spark-4x/README.md](dgx-spark-4x/README.md#run-it) for the commands. The recipe is `git+https://github.com/bertholomus/deepseek-v4.1-flash-tessera#dcb93de92b76268717f9a1e1129d5e8aa5744845`.
+
+Tested: 2026-12-23 with tesserax 0.8.20. 16 sessions ran for 40 minutes: 750 requests finished with no errors, and at least 6.6 GiB of memory stayed free on each Spark. It reads text only.
+
+**[Recipe and full results](dgx-spark-4x/)**
 <!-- recipes:end -->
 
 ## Connect your app
@@ -36,9 +51,15 @@ curl http://localhost:8000/v1/chat/completions \
 ```
 
 <!-- quality:start -->
+
 <!-- quality:end -->
 
 <!-- weights:start -->
+## The weights
+
+These are the files DeepSeek released, 510 GB in all. The experts keep the exact values from the release. One part gets smaller when it loads: the output head goes from BF16 to MXFP8, an 8-bit format. The KV cache is stored in 4 bits (NVFP4). We have not measured how much these two steps change the answers.
+
+**BusinessMark.** On the [public leaderboard](https://github.com/kindlingai/businessmark/blob/main/leaderboard/LEADERBOARD.md), DeepSeek's own API got 19 of 24 office jobs right all 3 times and passed 67 of 72 tries. That run used high reasoning effort. This recipe starts at low effort, and we have not run BusinessMark on it yet.
 <!-- weights:end -->
 
 ## Links
