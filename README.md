@@ -11,11 +11,11 @@ Tested settings for running DeepSeek-V4.1-Flash-1214 with [Tessera](https://gith
 ## Measured speed
 
 <!-- speeds:start -->
-| Hardware | Recipe | 1 session | Many sessions | Prefill | Context | KV tokens |
+| Hardware | Recipe | 1<br>session | 16<br>sessions | Prefill,<br>32K | Context | KV tokens |
 |---|---|---|---|---|---|---|
-| 4x DGX Spark, 512 GB | [DeepSeek V4.1 Flash 1214](#4x-dgx-spark-512-gb-deepseek-v41-flash-1214) | **109.0** | **253.5** (16 sessions) | **10,464** (32K) | 1M | 3,145,728 nvfp4 |
+| 4x&nbsp;DGX&nbsp;Spark, 512&nbsp;GB | [DeepSeek V4.1 Flash 1214](#4x-dgx-spark-512-gb-deepseek-v41-flash-1214) | **109.0** | **253.5** | **10,464** | 1M | 3,145,728&nbsp;nvfp4 |
 
-Speeds are tok/s. One session writes code; many sessions are the total of all of them; prefill is reading a new prompt. How each one was measured is on its card.
+Speeds are tok/s. One session writes code. With more sessions, the number is the total of all of them. Prefill is reading a new prompt. How each one was measured is on its card.
 <!-- speeds:end -->
 
 ## Run a recipe
