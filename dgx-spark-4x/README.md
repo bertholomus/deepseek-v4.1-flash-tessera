@@ -43,7 +43,7 @@ tesserax 0.8.20, 2026-12-24, low reasoning effort. One-session numbers are the a
 | 2 / 4 / 8 / 16 sessions, total | 122.0 / 152.3 / 198.7 / 253.5 tok/s |
 | Reading an 8K / 32K / 128K prompt | 6,839 / 10,464 / 12,739 tok/s |
 
-This run passed count to 200 (3 of 3), prompt cache reporting (438 of 439 cached), and found the hidden fact in a 128K prompt with no suspect characters. Free memory stayed at or above 7.8 GiB on all four Sparks with no swap growth.
+Follow-up messages are quick, because the server keeps what it has already read: when we sent the same 128K prompt again, the answer started in 0.07 seconds instead of 10. This run also passed count to 200 (3 of 3) and found the hidden fact in a 128K prompt.
 
 ## Load test
 
