@@ -8,6 +8,8 @@ It works with text only, no pictures.
 
 You need four DGX Sparks (128 GB each) joined by their fast network ports (ConnectX) through a switch, about 520 GB of free disk on each, and tesserax 0.8.20 or newer on all four.
 
+**Driver note:** Tested on NVIDIA driver 580.178.04 (Linux kernel `7.0.0-1024-nvidia-64k`). On DGX Sparks running driver 595.112.07 with kernel `7.0.0-1028`, tesserax 0.8.20 crashed at startup (`Xid 31` / `cuMemsetD8 ILLEGAL_ADDRESS`); we have not separated driver vs kernel or tested newer tesserax releases on 595 yet.
+
 Each Spark runs its own tesserax process with its own `--rank`: 0 on the first Spark, then 1, 2 and 3. Replace the four addresses with those of the fast network ports. From a clone of this repo on each Spark:
 
 ```bash
