@@ -13,7 +13,7 @@ Tested settings for running DeepSeek-V4.1-Flash-1214 with [Tessera](https://gith
 <!-- speeds:start -->
 | Hardware | Recipe | 1<br>session | 16<br>sessions | Prefill,<br>32K | Context | KV tokens |
 |---|---|---|---|---|---|---|
-| 4x&nbsp;DGX&nbsp;Spark, 512&nbsp;GB | [DeepSeek V4.1 Flash 1214](#4x-dgx-spark-512-gb-deepseek-v41-flash-1214) | **109.0** | **253.5** | **10,464** | 1M | 3,145,728&nbsp;nvfp4 |
+| 4x&nbsp;DGX&nbsp;Spark, 512&nbsp;GB | [DeepSeek V4.1 Flash 1214](#4x-dgx-spark-512-gb-deepseek-v41-flash-1214) | **109.0** | **253.5** | **10,464** | 1M | 4,849,664&nbsp;nvfp4 |
 
 Speeds are tok/s. One session writes code. With more sessions, the number is the total of all of them. Prefill is reading a new prompt. How each one was measured is on its card.
 <!-- speeds:end -->
@@ -33,9 +33,9 @@ Then copy the command for your hardware. The first start downloads 510 GB of wei
 
 [![DeepSeek V4.1 Flash 1214 on 4x DGX Spark, 512 GB: 109.0 tok/s for one session, 253.5 tok/s in total for 16 sessions, 10,464 tok/s prefill, 1M tokens of context](docs/cards/dgx-spark-4x.svg)](dgx-spark-4x/)
 
-Needs 4 tesserax processes, one per machine or GPU. See [dgx-spark-4x/README.md](dgx-spark-4x/README.md#run-it) for the commands. The recipe is `git+https://github.com/bertholomus/deepseek-v4.1-flash-tessera#dcb93de92b76268717f9a1e1129d5e8aa5744845`.
+Needs 4 tesserax processes, one per machine or GPU. See [dgx-spark-4x/README.md](dgx-spark-4x/README.md#run-it) for the commands. The recipe is `git+https://github.com/bertholomus/deepseek-v4.1-flash-tessera#f1178047c17bdd050f2bb16e9443ee61a587f7ee`.
 
-Tested: 2026-12-23 with tesserax 0.8.20. 16 sessions ran for 40 minutes: 750 requests finished with no errors, and at least 6.6 GiB of memory stayed free on each Spark. It reads text only.
+Tested: 2026-12-25 with tesserax 0.8.20. 16 sessions ran for 40 minutes at 4,849,664 NVFP4 KV: 770 requests finished with no errors, 3/3 971K needles passed, and at least 5,081 MiB stayed free on rank 0. It reads text only.
 
 **[Recipe and full results](dgx-spark-4x/)**
 <!-- recipes:end -->
