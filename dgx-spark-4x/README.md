@@ -1,6 +1,6 @@
 # DeepSeek V4.1 Flash on four DGX Sparks
 
-Runs DeepSeek-V4.1-Flash-1214 split across four DGX Sparks with 3,145,728 tokens of NVFP4 KV shared by up to 16 sessions, and DeepSeek's built-in drafter. One session can use up to 1,048,576 tokens of context when the others are idle.
+Runs DeepSeek-V4.1-Flash-1214 split across four DGX Sparks with 4,849,664 tokens of NVFP4 KV shared by up to 16 sessions, and DeepSeek's built-in drafter. One session can use up to 1,048,576 tokens of context when the others are idle.
 
 It works with text only, no pictures.
 
