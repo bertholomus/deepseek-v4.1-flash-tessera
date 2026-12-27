@@ -1,12 +1,14 @@
 # DeepSeek V4.1 Flash on four DGX Sparks
 
-Runs DeepSeek-V4.1-Flash-1214 split across four DGX Sparks with 3,145,728 tokens of NVFP4 KV shared by up to 16 sessions, and DeepSeek's built-in drafter. One session can use up to 1,048,576 tokens of context when the others are idle.
+Runs DeepSeek-V4.1-Flash-1214 split across four DGX Sparks with 4,849,664 tokens of NVFP4 KV shared by up to 16 sessions, and DeepSeek's built-in drafter. One session can use up to 1,048,576 tokens of context when the others are idle.
 
 It works with text only, no pictures.
 
 ## Run it
 
 You need four DGX Sparks (128 GB each) joined by their fast network ports (ConnectX) through a switch, about 520 GB of free disk on each, and tesserax 0.8.20 or newer on all four.
+
+**Driver note:** Tested on NVIDIA driver 580.178.04 (Linux kernel `7.0.0-1024-nvidia-64k`). On DGX Sparks running driver 595.112.07 with kernel `7.0.0-1028`, tesserax 0.8.20 crashed at startup (`Xid 31` / `cuMemsetD8 ILLEGAL_ADDRESS`); we have not separated driver vs kernel or tested newer tesserax releases on 595 yet.
 
 Each Spark runs its own tesserax process with its own `--rank`: 0 on the first Spark, then 1, 2 and 3. Replace the four addresses with those of the fast network ports. From a clone of this repo on each Spark:
 
@@ -43,7 +45,7 @@ tesserax 0.8.20, 2026-12-24, low reasoning effort. One-session numbers are the a
 | 2 / 4 / 8 / 16 sessions, total | 122.0 / 152.3 / 198.7 / 253.5 tok/s |
 | Reading an 8K / 32K / 128K prompt | 6,839 / 10,464 / 12,739 tok/s |
 
-This run passed count to 200 (3 of 3), prompt cache reporting (438 of 439 cached), and found the hidden fact in a 128K prompt with no suspect characters. Free memory stayed at or above 7.8 GiB on all four Sparks with no swap growth.
+Follow-up messages are quick, because the server keeps what it has already read: when we sent the same 128K prompt again, the answer started in 0.07 seconds instead of 10. This run also passed count to 200 (3 of 3) and found the hidden fact in a 128K prompt.
 
 ## Load test
 
