@@ -34,7 +34,7 @@ Then copy the command for your hardware. The first start downloads 510 GB of wei
 
 [![DeepSeek V4.1 Flash 1214 on 4x DGX Spark, 512 GB: 122.7 tok/s for one session, 747.6 tok/s in total for 128 sessions, 12,645 tok/s prefill, 1M tokens of context](docs/cards/dgx-spark-4x.svg)](dgx-spark-4x/)
 
-Needs 4 tesserax processes, one per machine or GPU. See [dgx-spark-4x/README.md](dgx-spark-4x/README.md#run-it) for the commands. The recipe is `git+https://github.com/bertholomus/deepseek-v4.1-flash-tessera#a3b137c74340c5708009401c47bb1a4a44870a79`.
+Needs 4 tesserax processes, one per machine or GPU. See [dgx-spark-4x/README.md](dgx-spark-4x/README.md#run-it) for the commands. The recipe is `git+https://github.com/bertholomus/deepseek-v4.1-flash-tessera#20cc32b4cf8e2962edfe33c91a12ff5c7a7d8afe`.
 
 Tested: 2026-12-31 with tesserax 0.8.26. 10-minute 16/64-session soak finished 1,048 of 1,048 requests with no errors, 3/3 970K needles and 3/3 vision checks passed, and at least 6.75 GiB stayed free on rank 0 (+0 MiB swap). RealMark 1,473.6 (A), BusinessMark 93.63% (20 of 24 solved, 0 API errors).
 
@@ -44,7 +44,7 @@ Tested: 2026-12-31 with tesserax 0.8.26. 10-minute 16/64-session soak finished 1
 
 [![DeepSeek V4.1 Flash 1214 on 4x RTX PRO 6000, 384 GB: 433.6 tok/s for one session, 1,977.0 tok/s in total for 64 sessions, 23,409 tok/s prefill, 1M tokens of context](docs/cards/rtx-pro-6000-4x.svg)](rtx-pro-6000-4x/)
 
-Needs 4 tesserax processes, one per machine or GPU. See [rtx-pro-6000-4x/README.md](rtx-pro-6000-4x/README.md#run-it) for the commands. The recipe is `git+https://github.com/bertholomus/deepseek-v4.1-flash-tessera#5bf204b8ee28f23e33e9256308503d5ed323708e`.
+Needs 4 tesserax processes, one per machine or GPU. See [rtx-pro-6000-4x/README.md](rtx-pro-6000-4x/README.md#run-it) for the commands. The recipe is `git+https://github.com/bertholomus/deepseek-v4.1-flash-tessera#f4b24aff9af7083fb802a070a2ff69eaf41ea44a`.
 
 Tested: 2026-12-30 with tesserax 0.8.26. 4-session load test finished 893 of 893 requests with no errors, 3/3 needles passed up to 930K tokens, and at least 3.09 GiB of GPU memory stayed free on rank 0. RealMark 2,072.9 (A), BusinessMark 94.63% (18 of 24 solved, 0 API errors).
 
