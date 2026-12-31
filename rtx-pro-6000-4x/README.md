@@ -8,25 +8,36 @@ You need one machine with four NVIDIA RTX PRO 6000 (96 GB) GPUs with peer-to-pee
 
 Keep the weights on a local NVMe disk. DeepSeek V4.1 Flash reads its Engram lookup tables from disk while it answers.
 
-Each GPU runs its own tesserax process with `--rank` 0, 1, 2, and 3 on localhost peer ports, with all four GPUs visible so CUDA P2P transfers work across ranks. From a clone of this repo:
+Each GPU runs its own tesserax process with `--rank` 0, 1, 2, and 3 on localhost peer ports, with all four GPUs visible so CUDA P2P transfers work across ranks. From a clone of this repo, download the weights once first:
+
+```bash
+tesserax --recipe ./rtx-pro-6000-4x fetch
+```
+
+Then start all four ranks:
 
 ```bash
 PEERS=127.0.0.1:29520,127.0.0.1:29521,127.0.0.1:29522,127.0.0.1:29523
 
-# Ranks 1, 2, and 3 in the background
+# Ranks 1, 2, and 3 in the background (check their logs if rank 0 stays on "sync peers")
 for R in 1 2 3; do
-  CUDA_VISIBLE_DEVICES=0,1,2,3 tesserax --recipe ./rtx-pro-6000-4x serve \
-    --rank "$R" --peers "$PEERS" --join-timeout 1800 &
+  CUDA_VISIBLE_DEVICES=0,1,2,3 TESSERA_DEVICE="$R" \
+    tesserax --recipe ./rtx-pro-6000-4x serve \
+    --rank "$R" --peers "$PEERS" --join-timeout 1800 \
+    > "/tmp/tesserax-rank$R.log" 2>&1 &
 done
 
 # Rank 0 answers OpenAI API requests on port 8000
-CUDA_VISIBLE_DEVICES=0,1,2,3 tesserax --recipe ./rtx-pro-6000-4x serve \
+CUDA_VISIBLE_DEVICES=0,1,2,3 TESSERA_DEVICE=0 \
+  tesserax --recipe ./rtx-pro-6000-4x serve \
   --rank 0 --peers "$PEERS" --join-timeout 1800 --host 0.0.0.0 --port 8000
 ```
 
+`TESSERA_DEVICE` binds each process to its own GPU during startup checks, while `CUDA_VISIBLE_DEVICES=0,1,2,3` keeps all four cards visible for P2P. Multi-rank `serve` pauses at `sync peers` after fetching small weight headers until all four ranks connect. If rank 0 stays on `sync peers`, inspect `/tmp/tesserax-rank1.log` through `/tmp/tesserax-rank3.log` for errors.
+
 Or run the managed recipe directly through the Kindling CLI (`kindling up`) once tesserax 0.8.26 is installed.
 
-The first start downloads 510 GB of weights once on the host and compiles GPU kernels (~17 minutes cold on first start).
+The `fetch` step downloads 510 GB of weights once on the host. The first `serve` compiles GPU kernels (~17 minutes cold on first start).
 
 The model thinks briefly before answering (`low` reasoning effort by default). Send `"reasoning_effort": "high"` for harder problems, or `"reasoning_effort": "none"` for fastest replies.
 
