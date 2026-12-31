@@ -4,14 +4,60 @@
  "weights": [
   {
    "title": "DeepSeek's release",
+   "on": "4x RTX PRO 6000"
+  },
+  {
+   "title": "DeepSeek's release",
    "on": "4x DGX Spark"
   }
  ],
+ "businessmark": [
+  {
+   "title": "DeepSeek's release",
+   "on": "4x RTX PRO 6000",
+   "run": {
+    "solved": 18,
+    "tasks": 24,
+    "core_solved": 11,
+    "core_tasks": 16,
+    "packs_solved": 7,
+    "packs_tasks": 8,
+    "pass_rate_pct": 90.28,
+    "passed_runs": 65,
+    "total_runs": 72,
+    "unsafe_runs": 0,
+    "quality_pct": 94.63,
+    "speed": 40.8,
+    "domains": {
+     "appointment_setting": 96.21,
+     "accounting": 98.67,
+     "network_security": 74.89,
+     "agency_ops": 99.67,
+     "local_seo": 98.33,
+     "web_delivery": 100.0
+    },
+    "engine": {
+     "version": "0.8.26"
+    },
+    "verified": {
+     "date": "2026-12-30"
+    }
+   }
+  }
+ ],
+ "businessmark_note": "Run on 4x RTX PRO 6000 with NVFP4 KV and default low reasoning effort (0 API errors, 0% hard-fail across 72 runs; Speed 40.8).",
  "weights_text": [
-  "These are the files DeepSeek released, 510 GB in all. The experts keep the exact values from the release. One part gets smaller when it loads: the output head goes from BF16 to MXFP8, an 8-bit format. The KV cache is stored in 4 bits (NVFP4). We have not measured how much these two steps change the answers.",
-  "**BusinessMark.** On the [public leaderboard](https://github.com/kindlingai/businessmark/blob/main/leaderboard/LEADERBOARD.md), DeepSeek's own API got 19 of 24 office jobs right all 3 times and passed 67 of 72 tries. That run used high reasoning effort. This recipe starts at low effort, and we have not run BusinessMark on it yet."
+  "These are the files DeepSeek released, 510 GB in all. The experts keep the exact values from the release. On 4x RTX PRO 6000, the output head is packed to 4-bit (int4_g32_bf16) at load time and the KV cache is stored in 4 bits (NVFP4). On 4x DGX Spark, the output head is packed to 8-bit (MXFP8) and the KV cache is stored in NVFP4.",
+  "**BusinessMark.** On 4x RTX PRO 6000 with tesserax 0.8.26 and default low reasoning effort, this recipe solved 18 of 24 office jobs all 3 times (65 of 72 runs passed, 94.63% quality, Speed 40.8, 0 API errors). On the [public leaderboard](https://github.com/kindlingai/businessmark/blob/main/leaderboard/LEADERBOARD.md), DeepSeek's own API at high reasoning effort solved 19 of 24 jobs (67 of 72 runs)."
  ],
  "realmark": [
+  {
+   "title": "DeepSeek's release",
+   "hardware": "4x RTX PRO 6000",
+   "score": 2072.9,
+   "grade": "A",
+   "how": "Our run, 2026-12-30, tesserax 0.8.26. Thinking off, 1/2/4 sessions, 0 API errors."
+  },
   {
    "title": "DeepSeek's release",
    "hardware": "4x DGX Spark",
