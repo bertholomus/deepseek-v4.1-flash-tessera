@@ -1,12 +1,12 @@
 # DeepSeek V4.1 Flash on four DGX Sparks
 
-Runs DeepSeek-V4.1-Flash-1214 split across four DGX Sparks with 4,849,664 tokens of NVFP4 KV shared by up to 16 sessions, and DeepSeek's built-in drafter. One session can use up to 1,048,576 tokens of context when the others are idle.
+Runs DeepSeek-V4.1-Flash-1214 split across four DGX Sparks (512 GB total unified memory) with 20,971,520 tokens of NVFP4 KV shared by up to 128 sessions, and DeepSeek's built-in drafter. One session can use up to 1,048,576 tokens of context when the others are idle.
 
-It works with text only, no pictures.
+Supports text and image input.
 
 ## Run it
 
-You need four DGX Sparks (128 GB each) joined by their fast network ports (ConnectX) through a switch, about 520 GB of free disk on each, and tesserax 0.8.20 or newer on all four.
+You need four DGX Sparks (128 GB each) joined by their fast ConnectX network ports through a switch, about 520 GB of free disk on each, and tesserax 0.8.26 or newer on all four.
 
 **Driver note:** Tested on NVIDIA driver 580.178.04 (Linux kernel `7.0.0-1024-nvidia-64k`). On DGX Sparks running driver 595.112.07 with kernel `7.0.0-1028`, tesserax 0.8.20 crashed at startup (`Xid 31` / `cuMemsetD8 ILLEGAL_ADDRESS`); we have not separated driver vs kernel or tested newer tesserax releases on 595 yet.
 
@@ -27,33 +27,34 @@ tesserax --recipe ./dgx-spark-4x serve --rank 0 --peers $PEERS \
 
 `--verbs` names the network devices to use, each with its GID index. These are the values from our test. Yours may differ: `ibv_devices` lists the names and `show_gids` lists the indexes.
 
-To run it without a clone, replace `./dgx-spark-4x` with the `git+https://...` address in the main [README](https://github.com/bertholomus/deepseek-v4.1-flash-tessera#readme). Add `--host 0.0.0.0` to the command on the first Spark to reach the server from other machines.
+Or run the managed recipe directly through the Kindling CLI (`kindling up`) once tesserax 0.8.26 is installed. Add `--host 0.0.0.0` to the command on the first Spark to reach the server from other machines.
 
-The first start downloads 510 GB on each Spark. Later starts took about 7 minutes in our tests.
+The first start downloads 510 GB on each Spark. Cold starts took 8.3 to 9.5 minutes in our tests.
 
-The model thinks a little before it answers (low reasoning effort). For hard problems, send `"reasoning_effort": "high"` with your request.
+The model thinks briefly before answering (`low` reasoning effort by default). Send `"reasoning_effort": "high"` for harder problems, or `"reasoning_effort": "none"` for fastest replies.
 
 ## Measured speed
 
-tesserax 0.8.20, 2026-12-24, low reasoning effort. One-session numbers are the average of 6 runs.
+4x DGX Spark (GB10), tesserax 0.8.26, 2026-12-31, low reasoning effort. One-session numbers are the average of 6 runs.
 
 | Test | Result |
 |---|---|
-| One session, code | 109.0 tok/s |
-| One session, prose | 65.6 tok/s |
-| One session, structured output | 122.3 tok/s |
-| 2 / 4 / 8 / 16 sessions, total | 122.0 / 152.3 / 198.7 / 253.5 tok/s |
-| Reading an 8K / 32K / 128K prompt | 6,839 / 10,464 / 12,739 tok/s |
+| One session, code | 122.7 tok/s |
+| One session, prose | 67.3 tok/s |
+| One session, structured output | 109.5 tok/s |
+| 2 / 4 / 8 / 16 / 32 / 64 / 128 sessions, total | 122.7 / 140.7 / 212.9 / 270.5 / 369.3 / 427.6 / 747.6 tok/s |
+| Reading an 8K / 32K / 128K / 256K prompt | 8,036 / 12,645 / 14,780 / 15,012 tok/s |
 
-Follow-up messages are quick, because the server keeps what it has already read: when we sent the same 128K prompt again, the answer started in 0.07 seconds instead of 10. This run also passed count to 200 (3 of 3) and found the hidden fact in a 128K prompt.
+Counting to 200 ran at 120.0 tok/s (3 of 3 clean). Prompt cache reporting and the 128K needle check passed with zero suspect characters.
 
-## Load test
+## Load test and quality
 
-16 sessions ran at once for 40 minutes with prompts from 4K to 128K tokens.
+Tested on 2026-12-31 with tesserax 0.8.26 and 20,971,520 tokens of NVFP4 KV across 128 slots.
 
-- 750 requests finished with no errors.
-- At least 6.6 GiB of memory stayed free on every Spark.
-- Half of the answers took under 44 seconds. The slowest took 2.5 minutes.
-- In a separate test it found all 3 hidden facts in a 970,900-token prompt. Reading that prompt took 79 seconds.
-
-The load test also had the `attic` option on. The recipe leaves it out, and the speeds above were measured without it.
+- A 10-minute soak (5 minutes at 16 sessions, 5 minutes at 64 sessions) finished 1,048 of 1,048 requests with zero errors and zero loops.
+- At least 6.75 GiB (6,913 MiB) of available memory stayed free on rank 0 (8.27 to 8.62 GiB on ranks 1 to 3) with +0.0 MiB swap growth.
+- Long-context needles passed 3 of 3 at 970,118 tokens in 72.1 s (13,453 tok/s), and vision checks passed 3 of 3.
+- RealMark (thinking off) scored 1,473.6 (Grade A) across 1, 2, and 4 sessions (C=1 1,251.5, C=2 1,512.4, C=4 1,690.6) with 16 of 16 tasks completed and zero API errors.
+- Full BusinessMark (24 tasks x 3 runs, default low reasoning effort) scored 93.63% (+/- 1.22%) quality and solved 20 of 24 tasks (63 of 72 runs passed). Speed was 8.8, with zero unsafe runs and zero API errors.
+- Sampling sweep passed 10 of 10 profiles (100% JSON validity, 0% loops, 0% truncation).
+- Coding agent tests passed 33 of 33 raw tasks and 77 of 77 core tasks with zero server errors.
