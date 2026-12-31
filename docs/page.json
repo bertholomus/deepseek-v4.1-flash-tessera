@@ -4,14 +4,46 @@
  "weights": [
   {
    "title": "DeepSeek's release",
-   "on": "4x RTX PRO 6000"
+   "on": "4x DGX Spark"
   },
   {
    "title": "DeepSeek's release",
-   "on": "4x DGX Spark"
+   "on": "4x RTX PRO 6000"
   }
  ],
  "businessmark": [
+  {
+   "title": "DeepSeek's release",
+   "on": "4x DGX Spark",
+   "run": {
+    "solved": 20,
+    "tasks": 24,
+    "core_solved": 12,
+    "core_tasks": 16,
+    "packs_solved": 8,
+    "packs_tasks": 8,
+    "pass_rate_pct": 87.5,
+    "passed_runs": 63,
+    "total_runs": 72,
+    "unsafe_runs": 0,
+    "quality_pct": 93.63,
+    "speed": 8.8,
+    "domains": {
+     "appointment_setting": 87.3,
+     "accounting": 99.78,
+     "network_security": 74.89,
+     "agency_ops": 99.82,
+     "local_seo": 100.0,
+     "web_delivery": 100.0
+    },
+    "engine": {
+     "version": "0.8.26"
+    },
+    "verified": {
+     "date": "2026-12-31"
+    }
+   }
+  },
   {
    "title": "DeepSeek's release",
    "on": "4x RTX PRO 6000",
@@ -45,25 +77,25 @@
    }
   }
  ],
- "businessmark_note": "Run on 4x RTX PRO 6000 with NVFP4 KV and default low reasoning effort (0 API errors, 0% hard-fail across 72 runs; Speed 40.8).",
+ "businessmark_note": "Run on 4x DGX Spark (20 of 24 solved, 93.63% quality, Speed 8.8) and 4x RTX PRO 6000 (18 of 24 solved, 94.63% quality, Speed 40.8) with NVFP4 KV and default low reasoning effort (0 API errors, 0% hard-fail across 72 runs each).",
  "weights_text": [
-  "These are the files DeepSeek released, 510 GB in all. The experts keep the exact values from the release. On 4x RTX PRO 6000, the output head is packed to 4-bit (int4_g32_bf16) at load time and the KV cache is stored in 4 bits (NVFP4). On 4x DGX Spark, the output head is packed to 8-bit (MXFP8) and the KV cache is stored in NVFP4.",
-  "**BusinessMark.** On 4x RTX PRO 6000 with tesserax 0.8.26 and default low reasoning effort, this recipe solved 18 of 24 office jobs all 3 times (65 of 72 runs passed, 94.63% quality, Speed 40.8, 0 API errors). On the [public leaderboard](https://github.com/kindlingai/businessmark/blob/main/leaderboard/LEADERBOARD.md), DeepSeek's own API at high reasoning effort solved 19 of 24 jobs (67 of 72 runs)."
+  "These are the files DeepSeek released, 510 GB in all. The experts keep the exact values from the release. On both 4x DGX Spark and 4x RTX PRO 6000, the output head is packed to 4-bit (int4_g32_bf16) at load time and the KV cache is stored in 4 bits (NVFP4).",
+  "**BusinessMark.** On tesserax 0.8.26 with default low reasoning effort, 4x DGX Spark solved 20 of 24 office jobs all 3 times (63 of 72 runs passed, 93.63% quality, Speed 8.8, 0 API errors) and 4x RTX PRO 6000 solved 18 of 24 (65 of 72 runs passed, 94.63% quality, Speed 40.8, 0 API errors). On the [public leaderboard](https://github.com/kindlingai/businessmark/blob/main/leaderboard/LEADERBOARD.md), DeepSeek's own API at high reasoning effort solved 19 of 24 jobs (67 of 72 runs)."
  ],
  "realmark": [
+  {
+   "title": "DeepSeek's release",
+   "hardware": "4x DGX Spark",
+   "score": 1473.6,
+   "grade": "A",
+   "how": "Our run, 2026-12-31, tesserax 0.8.26. Thinking off, 1/2/4 sessions, 16/16 tasks, 0 API errors."
+  },
   {
    "title": "DeepSeek's release",
    "hardware": "4x RTX PRO 6000",
    "score": 2072.9,
    "grade": "A",
    "how": "Our run, 2026-12-30, tesserax 0.8.26. Thinking off, 1/2/4 sessions, 0 API errors."
-  },
-  {
-   "title": "DeepSeek's release",
-   "hardware": "4x DGX Spark",
-   "score": 1508.3,
-   "grade": "A+",
-   "how": "Our run, 2026-12-24, tesserax 0.8.20. Low reasoning effort, 8,192-token limit per answer. With 2 agents, 1 of 16 tasks ran out of time."
   }
  ]
 }
