@@ -58,10 +58,10 @@ Needs tesserax 0.8.26 or newer. Tested: 2026-12-31 with tesserax 0.8.26. 10-minu
 
 ```bash
 ulimit -n 10240   # macOS allows 256 open files by default, and loading can need more
-tesserax --recipe git+https://github.com/bertholomus/deepseek-v4.1-flash-tessera#aad480becfd273a588a90c119810632893af5d9b serve
+tesserax --recipe git+https://github.com/bertholomus/deepseek-v4.1-flash-tessera#151e972cef695e2e7ec4620ebcb0f501a3fb3c71 serve
 ```
 
-Needs tesserax 0.8.27 or newer. Tested: 2026-12-31 with tesserax 0.8.27. 6-minute load test (2 to 4 sessions) finished 121 of 121 requests with no errors, and the 128K needle and 3/3 vision checks passed. RealMark 1,862.7 (A), BusinessMark 94.58% (19 of 24 solved, 0 API errors).
+Needs tesserax 0.8.27 or newer. Tested: 2026-12-31 with tesserax 0.8.27. 6-minute load test (2 to 4 sessions) finished 121 of 121 requests with no errors, and the 128K needle and 3/3 vision checks passed. Peak RSS 219.5 GiB over 8 hours. RealMark 1,862.7 (A), BusinessMark 94.58% (19 of 24 solved, 0 API errors).
 
 **[Recipe and full results](mac-studio-256gb/)**
 
