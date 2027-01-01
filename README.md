@@ -16,7 +16,7 @@ Both are under investigation. Neither is fixed in this recipe.
 
 You need two DGX Sparks (128 GB each) joined by their fast ConnectX network ports, about 700 GB of free disk on each, and tesserax 0.8.26 or newer on both.
 
-**Driver note:** Tested on NVIDIA driver 580.178.04 with CUDA toolkit 13.0.88. With CUDA toolkit 13.5.79 on the same driver, our server hit GPU memory errors.
+**Driver note:** Tested on NVIDIA driver 580.178.04 with CUDA toolkit 13.0.88. We also saw GPU memory errors with CUDA toolkit 13.5.79 on the same driver. The crash listed above happened on 13.0.88, so using that version does not rule it out.
 
 Each Spark runs its own tesserax process with its own `--rank`: 0 on the first Spark and 1 on the second. From a clone of this repo on each Spark, pre-fetch the 698 GB of weights before starting `serve`:
 
