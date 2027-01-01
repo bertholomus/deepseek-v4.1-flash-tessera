@@ -69,6 +69,7 @@ Counting to 200 ran at 90.2 tok/s (3 of 3 clean). The 128K needle check passed w
 Tested on 2026-12-31 with tesserax 0.8.26 and 1,572,864 tokens of NVFP4 KV across 8 slots. These results come from several starts of the same recipe.
 
 - A 5-minute load test at 4 sessions finished 66 of 66 requests with zero errors and zero loops.
+- The lowest free memory was 0.60 GiB on the first Spark and 1.03 GiB on the second. Swap grew by 4.3 GiB and 3.0 GiB.
 - A needle in a 288,698-token prompt was found, and vision checks passed 3 of 3.
 - RealMark (thinking off) finished in one of four runs, scoring 717.1 (Grade A) across 1, 2 and 4 sessions. Two runs stopped on repeated words, and one stopped on two replies slower than 60 seconds.
 - BusinessMark Light scored 95.84% and passed 5 of 6 tasks. The full BusinessMark did not finish because of the crash above, so there is no full score.
