@@ -22,13 +22,13 @@ Speeds are tok/s. One session writes code. With more sessions, the number is the
 
 ## Run a recipe
 
-Install tesserax 0.8.26 or newer (0.8.20+ for 4x DGX Spark). If `tesserax --version` shows an older one:
+Install tesserax 0.8.27 or newer. If `tesserax --version` shows an older one:
 
 ```bash
-npm install -g @kindlingai/tessera@0.8.26
+npm install -g @kindlingai/tessera@0.8.27
 ```
 
-Then copy the command for your hardware. The first start downloads 510 GB of weights, or 698 GB for 2x DGX Spark.
+Then copy the command for your hardware. The first start downloads 510 GB of weights, or 698 GB for 2x DGX Spark and the Mac Studio.
 
 <!-- recipes:start -->
 ### 2x DGX Spark, 256 GB: DeepSeek V4.1 Flash 1214, EXLR8 k3
@@ -118,7 +118,7 @@ curl http://localhost:8000/v1/chat/completions \
 
 - Every recipe and its numbers: [bertholomus.com/recipes](https://bertholomus.com/recipes/)
 - Help: [Kindling AI Discord](https://discord.gg/8EAvYPV2rE)
-- Weights: [kindlingai/DeepSeek-V4.1-Flash-1214](https://huggingface.co/kindlingai/DeepSeek-V4.1-Flash-1214), a copy of [DeepSeek's release](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214), and [EXLR8 k3](https://huggingface.co/kindlingai/deepseek-v4.1-flash-1214-exlr8) for 2x DGX Spark
+- Weights: [kindlingai/DeepSeek-V4.1-Flash-1214](https://huggingface.co/kindlingai/DeepSeek-V4.1-Flash-1214), a copy of [DeepSeek's release](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214), and [EXLR8 k3](https://huggingface.co/kindlingai/deepseek-v4.1-flash-1214-exlr8) for 2x DGX Spark and the Mac Studio
 - To change a recipe, clone this repo, edit its `recipe.toml`, and run `tesserax --recipe ./<folder> serve`.
 
 ## License

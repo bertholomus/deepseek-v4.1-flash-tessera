@@ -1,6 +1,6 @@
 {
  "name": "DeepSeek V4.1 Flash",
- "sub": "The 1214 release with DeepSeek's built-in drafter: DeepSeek's own weights, or EXLR8 k3 for two DGX Sparks.",
+ "sub": "The 1214 release with DeepSeek's built-in drafter: DeepSeek's own weights, or EXLR8 k3 for two DGX Sparks or one Mac Studio.",
  "weights": [
   {
    "title": "DeepSeek's release",
@@ -12,7 +12,7 @@
   },
   {
    "title": "EXLR8 k3",
-   "on": "2x DGX Spark",
+   "on": "2x DGX Spark, 256 GB Mac Studio",
    "quantmark": "ds41-exlr8-k3"
   }
  ],
@@ -80,13 +80,45 @@
      "date": "2026-12-30"
     }
    }
+  },
+  {
+   "title": "EXLR8 k3",
+   "on": "Mac Studio, 256 GB",
+   "run": {
+    "solved": 19,
+    "tasks": 24,
+    "core_solved": 12,
+    "core_tasks": 16,
+    "packs_solved": 7,
+    "packs_tasks": 8,
+    "pass_rate_pct": 90.28,
+    "passed_runs": 65,
+    "total_runs": 72,
+    "unsafe_runs": 0,
+    "quality_pct": 94.58,
+    "speed": 14.5,
+    "domains": {
+     "appointment_setting": 95.47,
+     "accounting": 99.12,
+     "network_security": 74.68,
+     "agency_ops": 99.86,
+     "local_seo": 100.0,
+     "web_delivery": 98.33
+    },
+    "engine": {
+     "version": "0.8.27"
+    },
+    "verified": {
+     "date": "2026-12-31"
+    }
+   }
   }
  ],
- "businessmark_note": "Run on 4x DGX Spark (20 of 24 solved, 93.63% quality, Speed 8.8) and 4x RTX PRO 6000 (18 of 24 solved, 94.63% quality, Speed 40.8) with NVFP4 KV and default low reasoning effort (0 API errors, 0% hard-fail across 72 runs each).",
+ "businessmark_note": "Run on 4x DGX Spark (20 of 24 solved, 93.63% quality, Speed 8.8), 4x RTX PRO 6000 (18 of 24 solved, 94.63% quality, Speed 40.8) and one 256 GB Mac Studio with EXLR8 k3 (19 of 24 solved, 94.58% quality, Speed 14.5). All used NVFP4 KV and default low reasoning effort, with 0 API errors and 0% hard-fail across 72 runs each.",
  "weights_text": [
   "**DeepSeek's release.** The 4x recipes use the files DeepSeek released, 510 GB in all. The experts keep the exact values from the release. On both 4x DGX Spark and 4x RTX PRO 6000, the output head is packed to 4-bit (int4_g32_bf16) at load time and the KV cache is stored in 4 bits (NVFP4).",
-  "**EXLR8 k3.** The 2x DGX Spark recipe uses [EXLR8](https://github.com/kindlingai/exlr8), Kindling AI's weight format. It stores the routed experts in 3 bits and the shared experts in 4 bits. The download is 698 GB. The loaded size in the table includes the Engram table, which is read from the NVMe drive, so the rest fits in 256 GB of memory. There is no full BusinessMark score for it, because the server crashed during that test.",
-  "**BusinessMark.** On tesserax 0.8.26 with default low reasoning effort, 4x DGX Spark solved 20 of 24 office jobs all 3 times (63 of 72 runs passed, 93.63% quality, Speed 8.8, 0 API errors) and 4x RTX PRO 6000 solved 18 of 24 (65 of 72 runs passed, 94.63% quality, Speed 40.8, 0 API errors). On the [public leaderboard](https://github.com/kindlingai/businessmark/blob/main/leaderboard/LEADERBOARD.md), DeepSeek's own API at high reasoning effort solved 19 of 24 jobs (67 of 72 runs)."
+  "**EXLR8 k3.** The 2x DGX Spark and Mac Studio recipes use [EXLR8](https://github.com/kindlingai/exlr8), Kindling AI's weight format. It stores the routed experts in 3 bits and the shared experts in 4 bits. The download is 698 GB. The loaded size in the table includes the Engram table, which is read from the drive, so the rest fits in 256 GB of memory. The full BusinessMark score for it comes from the Mac Studio, because the 2x DGX Spark server crashed during that test.",
+  "**BusinessMark.** On tesserax 0.8.26 with default low reasoning effort, 4x DGX Spark solved 20 of 24 office jobs all 3 times (63 of 72 runs passed, 93.63% quality, Speed 8.8, 0 API errors) and 4x RTX PRO 6000 solved 18 of 24 (65 of 72 runs passed, 94.63% quality, Speed 40.8, 0 API errors). On tesserax 0.8.27, EXLR8 k3 on a 256 GB Mac Studio solved 19 of 24 (65 of 72 runs passed, 94.58% quality, Speed 14.5, 0 API errors). On the [public leaderboard](https://github.com/kindlingai/businessmark/blob/main/leaderboard/LEADERBOARD.md), DeepSeek's own API at high reasoning effort solved 19 of 24 jobs (67 of 72 runs)."
  ],
  "realmark": [
   {
@@ -109,6 +141,13 @@
    "score": 717.1,
    "grade": "A",
    "how": "The one run of four that finished, 2026-12-31, tesserax 0.8.26. Thinking off, 1/2/4 sessions. Two other runs stopped on repeated words and one on slow replies."
+  },
+  {
+   "title": "EXLR8 k3",
+   "hardware": "Mac Studio, 256 GB",
+   "score": 1862.7,
+   "grade": "A",
+   "how": "Our run, 2026-12-31, tesserax 0.8.27. Thinking off, 1/2/4 sessions, 16/16 tasks, 0 API errors."
   }
  ]
 }

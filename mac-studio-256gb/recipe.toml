@@ -1,0 +1,91 @@
+# title: DeepSeek V4.1 Flash 1214, EXLR8 k3
+# hardware: Mac Studio, 256 GB
+# min_tesserax: 0.8.27
+# tested: 2026-12-31 with tesserax 0.8.27. 6-minute load test (2 to 4 sessions) finished 121 of 121 requests with no errors, and the 128K needle and 3/3 vision checks passed. RealMark 1,862.7 (A), BusinessMark 94.58% (19 of 24 solved, 0 API errors).
+# weights: kindlingai/deepseek-v4.1-flash-1214-exlr8@9af161d1 (MIT)
+name = "deepseek-v4.1-flash-mac-studio-256gb-k3"
+about = "DeepSeek V4.1 Flash 1214 EXLR8 k3 on one 256 GB Mac Studio, with 1,048,576 tokens of NVFP4 KV shared by up to 8 sessions"
+
+[weights]
+hf = "kindlingai/deepseek-v4.1-flash-1214-exlr8@9af161d19298d687fd5b577a726071fa0c26ea3a"
+
+[lower]
+compute = "bf16"
+shape = [
+  ["batch:rows", 2048],
+  ["batch:probe_rows", 2048],
+  ["batch:verify_rows", 128],
+  ["kv:ring_chunk", 2048],
+  ["kv:initial_rows", 1048576],
+  ["ple:packed", 2],
+  ["ple:cache_mib", 256],
+  ["picked_trellis_metal:group_min_rows", 12],
+  ["picked_trellis_metal:tx_bm128_per_expert", 24],
+  ["picked_trellis_metal:pf_density", 8],
+  ["picked_trellis_metal:pg_chain", 1],
+  ["picked_trellis_metal:pg_gu_fuse", 2],
+  ["picked_trellis_metal:grp_split_gu", 1],
+  ["picked_trellis_metal:pg_lpt", 1],
+  ["picked_trellis_metal:pg_split_nr", 0],
+  ["picked_trellis_metal:pg_ws32_hi", 6],
+  ["picked_trellis_metal:pg_bm64_min_rows", 240],
+  ["trellis_metal:tx_split_max_rows", 128],
+  ["trellis_metal:a8_min_rows", 256],
+  ["trellis_metal:k4_sg", 7],
+  ["trellis_metal:swiglu_gu_fuse", 1],
+  ["trellis_metal:swiglu_sc_bn", 3],
+  ["trellis_metal:swiglu_sc_rows", 3],
+  ["trellis_metal:split_goal", 960],
+  ["trellis_metal:tx_split_goal", 640],
+  ["metal_ds41_dual_tx:sg", 1],
+  ["metal_ds41_dual_tx:bk32_min_rows", 1],
+  ["mm_metal:int4_nax", 2],
+  ["moe_metal:grp_max_rpe_x10", 10],
+  ["stacked_i8_metal:a8", 1],
+  ["stacked_i8_metal:a8_tile", 1],
+  ["stacked_i8_metal:a8_min_rows", 128],
+  ["tensor_mm_metal:a8", 1],
+  ["tensor_mm_metal:a8_min_rows", 128],
+  ["metal_mhc_fuse:prp_fast", 4],
+  ["spec:gumbel_coupled", 0],
+  ["spec:wide_block", 0],
+  ["spec:draft_mode", 4],
+  ["spec:wide_conf", 100],
+  ["spec:draft_chain", 3],
+  ["spec:max_k", 12],
+  ["spec:chain_conf", 75],
+  ["spec:chain_refill", 0],
+  ["spec:chain_max_batch", 8],
+  ["spec:suffix_max", 96],
+  ["spec:suffix_bypass", 5],
+  ["spec:suffix_self_gap", 0],
+  ["spec:suffix_prog", 1],
+]
+
+[draft.lower]
+compute = "bf16"
+
+[serve]
+task = "generate"
+served_model_name = "deepseek-v4.1-flash"
+draft = "auto"
+reuse_prefix = true
+guided = true
+sampling_defaults = "model"
+manifest = "k3"
+act_dtype = "int8"
+no_host_embed = true
+reads = "direct"
+read_threads = 12
+max_batch_rows = 2048
+default_reasoning_effort = "low"
+slots = 8
+kv_cache_tokens = 1048576
+max_model_len = 1048576
+kv_dtype = "nvfp4"
+
+[config."generation_config.json"]
+temperature = 0.6
+top_p = 0.95
+top_k = 20
+min_p = 0.1
