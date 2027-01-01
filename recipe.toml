@@ -1,0 +1,130 @@
+# title: DeepSeek V4.1 Flash 1214, EXLR8 k3
+# hardware: 2x DGX Spark, 256 GB
+# min_tesserax: 0.8.26
+# nodes: 2
+# tested: 2026-12-31 with tesserax 0.8.26. 5-minute 4-session load test finished 66 of 66 requests with no errors, and the 256K needle and 3/3 vision checks passed. Known issues: the server crashed once after about two hours, and long chats can get stuck repeating one word.
+# weights: kindlingai/deepseek-v4.1-flash-1214-exlr8@9af161d1 (MIT)
+name = "deepseek-v4.1-flash-dgx-spark-2x-k3"
+about = "DeepSeek V4.1 Flash 1214 EXLR8 k3 split across two DGX Sparks, with 1,572,864 tokens of NVFP4 KV shared by up to 8 sessions"
+
+[weights]
+hf = "kindlingai/deepseek-v4.1-flash-1214-exlr8@9af161d19298d687fd5b577a726071fa0c26ea3a"
+
+[lower]
+compute = "bf16"
+shape = [
+  ["kv:initial_rows", 1572864],
+  ["kv:ring_chunk", 4096],
+  ["kv:ring_slack", 64],
+  ["kv:mse_scale", 0],
+  ["ranks:split_rows", 0],
+  ["shard:min_gather_elems", 5000000],
+  ["shard:own_unshard_elems", 16000000],
+  ["argmax:radix_threads", 512],
+  ["cuda_l2_persist:mib", 0],
+  ["cuda_ds41_pmx4:compact_scales", 0],
+  ["cuda_stacked_trellis:prefill_fp8", 1],
+  ["cuda_stacked_trellis:prefill_fp8_min_rows", 2048],
+  ["cuda_stacked_mx8:tc_min_rows", 2],
+  ["cuda_stacked_mx8:min_blocks,rows=1..1", 6],
+  ["cuda_stacked_mx8:tc16_splits", 8],
+  ["cuda_stacked_mx8:x_mx8", 1],
+  ["cuda_mxfp8_decode:narrow8_min_k", 6144],
+  ["cuda_mxfp8_verify:evict", 3],
+  ["fast_ds41_dual_attend:tc_min_rows", 1],
+  ["fast_ds41_dual_attend:split_cap,rows=1..255", 8],
+  ["fast_ds41_dual_attend:hg16,rows=1..255", 1],
+  ["fast_ds41_dual_attend:hg32,rows=256..1048576", 2],
+  ["fast_ds41_dual_attend:fuse_rope,rows=256..1048576", 1],
+  ["fast_ds41_dual_attend:hg64_split_wave,rows=256..1048576", 48],
+  ["mhc_post_rms_pre:enable", 1],
+  ["mhc_post_rms_pre:max_ctas", 0],
+  ["mhc_post_rms_pre:rows16", 2],
+  ["mhc_post_rms_pre:min_blocks", 1],
+  ["fast_ds41_index:mx8", 2],
+  ["fast_ds41_index:fused", 1],
+  ["fast_ds41_index:radix11", 2],
+  ["fast_ds41_index:radix11,rows=1..1", 0],
+  ["fast_ds41_index:scratch_mb", 64],
+  ["fast_ds41_index:prune_cols", 32768],
+  ["cuda_mm_mxfp8_prefill:inline_max_n", 512],
+  ["cuda_mm_mxfp8_prefill:flat_prep", 2],
+  ["cuda_mm_mxfp8_prefill:swiglu_prep", 1],
+  ["cuda_mm_mxfp8_prefill:planar_min_rows", 32],
+  ["picked_trellis_moe_prefill:int8_f16", 1],
+  ["batch:rows", 4096],
+  ["warm:per_slot_cap", 16],
+  ["spec:draft_mode", 3],
+  ["spec:draft_chain", 3],
+  ["spec:chain_conf", 35],
+  ["spec:chain_refill", 0],
+  ["spec:chain_max_batch", 1],
+  ["spec:max_k", 10],
+  ["spec:cal_prior", 2000],
+  ["spec:lp_scale", 1000],
+  ["spec:wide_block", 7],
+  ["spec:wide_conf", 100],
+  ["spec:suffix_max", 128],
+  ["spec:suffix_bypass", 5],
+  ["spec:zero_streak", 16],
+  ["spec:gumbel_coupled", 0],
+  ["kv:snap_floor_mib", 512],
+]
+
+[draft.lower]
+compute = "bf16"
+shape = [
+  ["kv:initial_rows", 1572864],
+  ["dspark_shortlist:walk_warps", 16],
+  ["dspark_shortlist:width", 512],
+  ["dspark_shortlist:shift", 1],
+  ["shard:min_gather_elems", 200000000],
+  ["cuda_l2_persist:mib", 0],
+  ["cuda_ds41_pmx4:group_min_rows", 12],
+  ["cuda_ds41_pmx4:dmix_min_rows", 12],
+  ["cuda_ds41_pmx4:evict,rows=2..4096", 3],
+  ["cuda_ds41_pmx4:gu_max_rpe", 4],
+  ["cuda_ds41_pmx4:dmix_max_rpe", 4],
+  ["cuda_ds41_pmx4:compact_scales", 0],
+  ["cuda_stacked_mx8:tc_min_rows", 2],
+  ["cuda_stacked_mx8:x_mx8", 1],
+  ["cuda_mxfp8_verify:evict", 3],
+  ["mhc_post_rms_pre:enable", 1],
+  ["mhc_post_rms_pre:max_ctas", 0],
+  ["mhc_post_rms_pre:rows16", 2],
+  ["mhc_post_rms_pre:min_blocks", 1],
+  ["fast_mm_int4:wide_rows", 4],
+]
+
+[draft.lower.pins]
+activations = "bf16"
+
+[serve]
+task = "generate"
+served_model_name = "deepseek-v4.1-flash"
+draft = "auto"
+reuse_prefix = true
+guided = true
+sampling_defaults = "model"
+manifest = "k3"
+weight_dtype = "mxfp4p,mxfp8p"
+head_dtype = "ec_mxfp8"
+dtype = "@residual=bf16"
+draft_quant = "int4"
+reads = "direct"
+read_threads = 2
+moe = "tp"
+sums = "arx"
+sum_wire = "fp8"
+max_batch_rows = 4096
+default_reasoning_effort = "low"
+slots = 8
+kv_cache_tokens = 1572864
+max_model_len = 1048576
+kv_dtype = "nvfp4"
+
+[config."generation_config.json"]
+temperature = 0.6
+top_p = 0.95
+top_k = 20
+min_p = 0.1
