@@ -1,7 +1,7 @@
 # title: DeepSeek V4.1 Flash 1214, EXLR8 k3
 # hardware: Mac Studio, 256 GB
 # min_tesserax: 0.8.27
-# tested: 2026-12-31 with tesserax 0.8.27. 6-minute load test (2 to 4 sessions) finished 121 of 121 requests with no errors, and the 128K needle and 3/3 vision checks passed. RealMark 1,862.7 (A), BusinessMark 94.58% (19 of 24 solved, 0 API errors).
+# tested: 2026-12-31 with tesserax 0.8.27. 6-minute load test (2 to 4 sessions) finished 121 of 121 requests with no errors, and the 128K needle and 3/3 vision checks passed. Peak RSS 219.5 GiB over 8 hours. RealMark 1,862.7 (A), BusinessMark 94.58% (19 of 24 solved, 0 API errors).
 # weights: kindlingai/deepseek-v4.1-flash-1214-exlr8@9af161d1 (MIT)
 name = "deepseek-v4.1-flash-mac-studio-256gb-k3"
 about = "DeepSeek V4.1 Flash 1214 EXLR8 k3 on one 256 GB Mac Studio, with 1,048,576 tokens of NVFP4 KV shared by up to 8 sessions"
