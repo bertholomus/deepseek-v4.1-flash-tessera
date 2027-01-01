@@ -42,7 +42,7 @@ Counting to 200 ran at 298.2 tok/s (3 of 3 clean). The 128K needle check passed 
 Tested on 2026-12-31 with tesserax 0.8.27 and 1,048,576 tokens of NVFP4 KV across 8 slots. One server start ran every test below and stayed up for more than 8 hours.
 
 - A 6-minute load test at 2 to 4 sessions finished 121 of 121 requests with zero errors, and swap did not grow.
-- Wired memory peaked at 226.1 GiB. macOS reported normal memory pressure the whole time.
+- The server's own memory (RSS) peaked at 219.5 GiB, and wired memory for the whole Mac peaked at 226.1 GiB. macOS reported normal memory pressure the whole time.
 - RealMark (thinking off) scored 1,862.7 (Grade A) across 1, 2 and 4 sessions, with 16 of 16 tasks done at each level.
 - Full BusinessMark (24 tasks x 3 runs, default low reasoning effort) scored 94.58% (+/- 0.85%) quality and solved 19 of 24 tasks (65 of 72 runs passed). Speed was 14.5, with zero unsafe runs and zero API errors.
 - One BusinessMark task, `bm-sec-04`, failed all 3 times because the model used up its answer limit while thinking. The two 4x recipes in this repo fail it the same way.
