@@ -35,7 +35,7 @@ Then copy the command for your hardware. The first start downloads 510 GB of wei
 
 [![DeepSeek V4.1 Flash 1214, EXLR8 k3 on 2x DGX Spark, 256 GB: 69.1 tok/s for one session, 123.0 tok/s in total for 8 sessions, 4,176 tok/s prefill, 1M tokens of context](docs/cards/dgx-spark-2x.svg)](dgx-spark-2x/)
 
-Needs 2 tesserax processes, one per machine or GPU. See [dgx-spark-2x/README.md](dgx-spark-2x/README.md#run-it) for the commands. The recipe is `git+https://github.com/bertholomus/deepseek-v4.1-flash-tessera#a4743ab0fdf412293d78b6cb2e611f5de78ae8b3`.
+Needs 2 tesserax processes, one per machine or GPU. See [dgx-spark-2x/README.md](dgx-spark-2x/README.md#run-it) for the commands. The recipe is `git+https://github.com/bertholomus/deepseek-v4.1-flash-tessera#d18c9613c181abdc1718ce1ee4226312d0fb3897`.
 
 Tested: 2026-12-31 with tesserax 0.8.26. 5-minute 4-session load test finished 66 of 66 requests with no errors, and the 256K needle and 3/3 vision checks passed. Known issues: the server crashed once after about two hours, and long chats can get stuck repeating one word.
 
