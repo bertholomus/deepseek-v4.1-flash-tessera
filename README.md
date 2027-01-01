@@ -27,7 +27,7 @@ Install tesserax 0.8.26 or newer (0.8.20+ for 4x DGX Spark). If `tesserax --vers
 npm install -g @kindlingai/tessera@0.8.26
 ```
 
-Then copy the command for your hardware. The first start downloads 510 GB of weights.
+Then copy the command for your hardware. The first start downloads 510 GB of weights, or 698 GB for 2x DGX Spark.
 
 <!-- recipes:start -->
 ### 4x DGX Spark, 512 GB: DeepSeek V4.1 Flash 1214
@@ -80,7 +80,25 @@ curl http://localhost:8000/v1/chat/completions \
 <!-- weights:start -->
 ## The weights
 
-These are the files DeepSeek released, 510 GB in all. The experts keep the exact values from the release. On both 4x DGX Spark and 4x RTX PRO 6000, the output head is packed to 4-bit (int4_g32_bf16) at load time and the KV cache is stored in 4 bits (NVFP4).
+[![QuantMark fidelity against bits per weight](docs/weights.svg)](https://kindlingai.github.io/quantmark/models/ds41/)
+
+| Weights | EXLR8 k3 |
+| --- | --- |
+| Used on | 2x DGX Spark |
+| Bits per weight | 3.09 |
+| Loaded size | 387 GiB |
+| **Fidelity** | **96.6%** |
+| in code | 97.2% |
+| in agent work | 93.2% |
+| in long text | 97.3% |
+| in reasoning | 99.0% |
+| in prose | 95.5% |
+
+[QuantMark](https://github.com/kindlingai/quantmark) compares each quantization with the original model, word by word. A fidelity of 100% means the same predictions. It scores the weight files in a reference engine, so it does not include the effect of a compressed KV cache.
+
+**DeepSeek's release.** The 4x recipes use the files DeepSeek released, 510 GB in all. The experts keep the exact values from the release. On both 4x DGX Spark and 4x RTX PRO 6000, the output head is packed to 4-bit (int4_g32_bf16) at load time and the KV cache is stored in 4 bits (NVFP4).
+
+**EXLR8 k3.** The 2x DGX Spark recipe uses [EXLR8](https://github.com/kindlingai/exlr8), Kindling AI's weight format. It stores the routed experts in 3 bits and the shared experts in 4 bits. The download is 698 GB. The loaded size in the table includes the Engram table, which is read from the NVMe drive, so the rest fits in 256 GB of memory. There is no full BusinessMark score for it, because the server crashed during that test.
 
 **BusinessMark.** On tesserax 0.8.26 with default low reasoning effort, 4x DGX Spark solved 20 of 24 office jobs all 3 times (63 of 72 runs passed, 93.63% quality, Speed 8.8, 0 API errors) and 4x RTX PRO 6000 solved 18 of 24 (65 of 72 runs passed, 94.63% quality, Speed 40.8, 0 API errors). On the [public leaderboard](https://github.com/kindlingai/businessmark/blob/main/leaderboard/LEADERBOARD.md), DeepSeek's own API at high reasoning effort solved 19 of 24 jobs (67 of 72 runs).
 <!-- weights:end -->
@@ -89,10 +107,10 @@ These are the files DeepSeek released, 510 GB in all. The experts keep the exact
 
 - Every recipe and its numbers: [bertholomus.com/recipes](https://bertholomus.com/recipes/)
 - Help: [Kindling AI Discord](https://discord.gg/8EAvYPV2rE)
-- Weights: [kindlingai/DeepSeek-V4.1-Flash-1214](https://huggingface.co/kindlingai/DeepSeek-V4.1-Flash-1214), a copy of [DeepSeek's release](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214)
+- Weights: [kindlingai/DeepSeek-V4.1-Flash-1214](https://huggingface.co/kindlingai/DeepSeek-V4.1-Flash-1214), a copy of [DeepSeek's release](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214), and [EXLR8 k3](https://huggingface.co/kindlingai/deepseek-v4.1-flash-1214-exlr8) for 2x DGX Spark
 - To change a recipe, clone this repo, edit its `recipe.toml`, and run `tesserax --recipe ./<folder> serve`.
 
 ## License
 
 - Recipe files: Apache-2.0
-- Model weights: [MIT](https://huggingface.co/kindlingai/DeepSeek-V4.1-Flash-1214/blob/cee7d7dd30d26c2fba7d669c25918c563719a219/LICENSE)
+- Model weights: [MIT](https://huggingface.co/kindlingai/DeepSeek-V4.1-Flash-1214/blob/cee7d7dd30d26c2fba7d669c25918c563719a219/LICENSE), and [MIT](https://huggingface.co/kindlingai/deepseek-v4.1-flash-1214-exlr8/blob/9af161d19298d687fd5b577a726071fa0c26ea3a/LICENSE) for EXLR8 k3

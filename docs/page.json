@@ -1,6 +1,6 @@
 {
  "name": "DeepSeek V4.1 Flash",
- "sub": "The 1214 release, with DeepSeek's own weights and built-in drafter.",
+ "sub": "The 1214 release with DeepSeek's built-in drafter: DeepSeek's own weights, or EXLR8 k3 for two DGX Sparks.",
  "weights": [
   {
    "title": "DeepSeek's release",
@@ -9,6 +9,11 @@
   {
    "title": "DeepSeek's release",
    "on": "4x RTX PRO 6000"
+  },
+  {
+   "title": "EXLR8 k3",
+   "on": "2x DGX Spark",
+   "quantmark": "ds41-exlr8-k3"
   }
  ],
  "businessmark": [
@@ -79,7 +84,8 @@
  ],
  "businessmark_note": "Run on 4x DGX Spark (20 of 24 solved, 93.63% quality, Speed 8.8) and 4x RTX PRO 6000 (18 of 24 solved, 94.63% quality, Speed 40.8) with NVFP4 KV and default low reasoning effort (0 API errors, 0% hard-fail across 72 runs each).",
  "weights_text": [
-  "These are the files DeepSeek released, 510 GB in all. The experts keep the exact values from the release. On both 4x DGX Spark and 4x RTX PRO 6000, the output head is packed to 4-bit (int4_g32_bf16) at load time and the KV cache is stored in 4 bits (NVFP4).",
+  "**DeepSeek's release.** The 4x recipes use the files DeepSeek released, 510 GB in all. The experts keep the exact values from the release. On both 4x DGX Spark and 4x RTX PRO 6000, the output head is packed to 4-bit (int4_g32_bf16) at load time and the KV cache is stored in 4 bits (NVFP4).",
+  "**EXLR8 k3.** The 2x DGX Spark recipe uses [EXLR8](https://github.com/kindlingai/exlr8), Kindling AI's weight format. It stores the routed experts in 3 bits and the shared experts in 4 bits. The download is 698 GB. The loaded size in the table includes the Engram table, which is read from the NVMe drive, so the rest fits in 256 GB of memory. There is no full BusinessMark score for it, because the server crashed during that test.",
   "**BusinessMark.** On tesserax 0.8.26 with default low reasoning effort, 4x DGX Spark solved 20 of 24 office jobs all 3 times (63 of 72 runs passed, 93.63% quality, Speed 8.8, 0 API errors) and 4x RTX PRO 6000 solved 18 of 24 (65 of 72 runs passed, 94.63% quality, Speed 40.8, 0 API errors). On the [public leaderboard](https://github.com/kindlingai/businessmark/blob/main/leaderboard/LEADERBOARD.md), DeepSeek's own API at high reasoning effort solved 19 of 24 jobs (67 of 72 runs)."
  ],
  "realmark": [
@@ -96,6 +102,13 @@
    "score": 2072.9,
    "grade": "A",
    "how": "Our run, 2026-12-30, tesserax 0.8.26. Thinking off, 1/2/4 sessions, 0 API errors."
+  },
+  {
+   "title": "EXLR8 k3",
+   "hardware": "2x DGX Spark",
+   "score": 717.1,
+   "grade": "A",
+   "how": "The one run of four that finished, 2026-12-31, tesserax 0.8.26. Thinking off, 1/2/4 sessions. Two other runs stopped on repeated words and one on slow replies."
   }
  ]
 }
