@@ -13,6 +13,7 @@ Tested settings for running DeepSeek-V4.1-Flash-1214 with [Tessera](https://gith
 <!-- speeds:start -->
 | Hardware | Recipe | 1<br>session | Many sessions | Prefill,<br>32K | Context | KV tokens |
 |---|---|---|---|---|---|---|
+| 2x&nbsp;DGX&nbsp;Spark, 256&nbsp;GB | [1214, EXLR8 k3](#2x-dgx-spark-256-gb-deepseek-v41-flash-1214-exlr8-k3) | **69.1** | **123.0**&nbsp;(8&nbsp;sessions) | **4,176** | 1M | 1,572,864&nbsp;nvfp4 |
 | 4x&nbsp;DGX&nbsp;Spark, 512&nbsp;GB | [1214](#4x-dgx-spark-512-gb-deepseek-v41-flash-1214) | **122.7** | **747.6**&nbsp;(128&nbsp;sessions) | **12,645** | 1M | 20,971,520&nbsp;nvfp4 |
 | 4x&nbsp;RTX&nbsp;PRO&nbsp;6000, 384&nbsp;GB | [1214](#4x-rtx-pro-6000-384-gb-deepseek-v41-flash-1214) | **433.6** | **1,977.0**&nbsp;(64&nbsp;sessions) | **23,409** | 1M | 3,145,728&nbsp;nvfp4 |
 
@@ -30,6 +31,16 @@ npm install -g @kindlingai/tessera@0.8.26
 Then copy the command for your hardware. The first start downloads 510 GB of weights, or 698 GB for 2x DGX Spark.
 
 <!-- recipes:start -->
+### 2x DGX Spark, 256 GB: DeepSeek V4.1 Flash 1214, EXLR8 k3
+
+[![DeepSeek V4.1 Flash 1214, EXLR8 k3 on 2x DGX Spark, 256 GB: 69.1 tok/s for one session, 123.0 tok/s in total for 8 sessions, 4,176 tok/s prefill, 1M tokens of context](docs/cards/dgx-spark-2x.svg)](dgx-spark-2x/)
+
+Needs 2 tesserax processes, one per machine or GPU. See [dgx-spark-2x/README.md](dgx-spark-2x/README.md#run-it) for the commands. The recipe is `git+https://github.com/bertholomus/deepseek-v4.1-flash-tessera#121498b2997ce06101d5877151c3b59102a6ac95`.
+
+Tested: 2026-12-31 with tesserax 0.8.26. 5-minute 4-session load test finished 66 of 66 requests with no errors, and the 256K needle and 3/3 vision checks passed. Known issues: the server crashed once after about two hours, and long chats can get stuck repeating one word.
+
+**[Recipe and full results](dgx-spark-2x/)**
+
 ### 4x DGX Spark, 512 GB: DeepSeek V4.1 Flash 1214
 
 [![DeepSeek V4.1 Flash 1214 on 4x DGX Spark, 512 GB: 122.7 tok/s for one session, 747.6 tok/s in total for 128 sessions, 12,645 tok/s prefill, 1M tokens of context](docs/cards/dgx-spark-4x.svg)](dgx-spark-4x/)
